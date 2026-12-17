@@ -45,7 +45,7 @@
 	<PreferenceSectionCard title="Forums">
 		<PreferenceSettingGroup>
 			<StorageSwitch path="settings.pages.forums.menu" label="Show forum action menu" />
-			<StorageSwitch path="settings.pages.forums.debugInfoBtn" label="Display button to add debugging information to TornTools forum thread" />
+			<StorageSwitch path="settings.pages.forums.debugInfoBtn" label="Display button to add debugging information to Torn Buddy forum thread" />
 			<StorageSwitch path="settings.pages.forums.onlyNewFeedButton" label="Show a button to only show new items in a feed" />
 		</PreferenceSettingGroup>
 	</PreferenceSectionCard>

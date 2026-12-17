@@ -6,7 +6,7 @@ export type LogDestination = "local" | "remote";
 const DEFAULT_DESTINATIONS: readonly LogDestination[] = ["local", "remote"];
 const LEVEL_PRIORITY: Record<LogLevel, number> = { error: 0, warn: 1, info: 2, debug: 3 };
 const DEFAULT_LEVEL: LogLevel = typeof __TT_ENV__ !== "undefined" && __TT_ENV__ === "development" ? "debug" : "warn";
-const USERSCRIPT_NAME_PREFIX = "TORN: TornTools - ";
+const USERSCRIPT_NAME_PREFIX = "TORN: Torn Buddy - ";
 
 export interface LogSinkEvent {
 	level: "warn" | "error";
@@ -41,7 +41,7 @@ function isEnabled(level: LogLevel): boolean {
 }
 
 function getContextLabel(section: string | null): string {
-	const parts = ["TornTools"];
+	const parts = ["Torn Buddy"];
 
 	const scriptName = getUserscriptName();
 	if (scriptName) parts.push(scriptName);

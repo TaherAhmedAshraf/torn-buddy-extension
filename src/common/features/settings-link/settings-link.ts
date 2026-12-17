@@ -31,7 +31,7 @@ async function addLink() {
 		elementBuilder({
 			type: "div",
 			class: [styles.settings, "pill"],
-			children: [torntools(), elementBuilder({ type: "span", text: "TornTools Settings" })],
+			children: [torntools(), elementBuilder({ type: "span", text: "Torn Buddy Settings" })],
 			dataset: { icon: "" },
 			events: {
 				click: generateFrame,

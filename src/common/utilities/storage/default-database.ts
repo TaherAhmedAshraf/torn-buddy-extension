@@ -61,6 +61,10 @@ export const DEFAULT_STORAGE = {
 		ffScouter: {
 			key: new DefaultSetting<string | null>("string"),
 		},
+		tornbuddy: {
+			key: new DefaultSetting<string | null>("string"),
+			name: new DefaultSetting<string | null>("string"),
+		},
 	},
 	settings: {
 		updateNotice: new DefaultSetting("boolean", true),
@@ -138,7 +142,7 @@ export const DEFAULT_STORAGE = {
 			},
 		},
 		apiUsage: {
-			comment: new DefaultSetting("string", "TornTools"),
+			comment: new DefaultSetting("string", "Torn Buddy"),
 			delayEssential: new DefaultSetting("number", 30),
 			delayBasic: new DefaultSetting("number", 120),
 			delayPassive: new DefaultSetting("number", 3_600),
@@ -330,6 +334,7 @@ export const DEFAULT_STORAGE = {
 				cleanFlight: new DefaultSetting("boolean", false),
 				tabTitleTimer: new DefaultSetting("boolean", false),
 				travelProfits: new DefaultSetting("boolean", true),
+				tornBuddyRestock: new DefaultSetting("boolean", true),
 				fillMax: new DefaultSetting("boolean", true),
 				peopleFilter: new DefaultSetting("boolean", true),
 				landingTime: new DefaultSetting("boolean", true),
@@ -622,6 +627,7 @@ export const DEFAULT_STORAGE = {
 			ffScouter: new DefaultSetting("boolean", false),
 			tornintel: new DefaultSetting("boolean", false),
 			tornprobability: new DefaultSetting("boolean", false),
+			tornbuddy: new DefaultSetting("boolean", true),
 			playgroundTorntools: new DefaultSetting("boolean", false),
 		},
 		servicePreferences: {
@@ -646,6 +652,10 @@ export const DEFAULT_STORAGE = {
 				},
 			},
 			travelData: {
+				tornbuddy: {
+					enabled: new DefaultSetting("boolean", true),
+					priority: new DefaultSetting("number", 0),
+				},
 				prometheus: {
 					enabled: new DefaultSetting("boolean", true),
 					priority: new DefaultSetting("number", 1),

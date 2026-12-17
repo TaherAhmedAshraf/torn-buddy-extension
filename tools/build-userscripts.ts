@@ -52,6 +52,7 @@ async function buildUserscript(entryName: string, userscript: UserscriptMetadata
 		configFile: false,
 		publicDir: false,
 		define: {
+			__TB_SERVER__: JSON.stringify("https://torn-buddy.onrender.com/"),
 			__TT_ENV__: JSON.stringify(dev ? "development" : beta ? "beta" : "production"),
 			// TornPDA exposes an empty GM.info.script, so the identity is baked in instead.
 			__TT_SCRIPT_NAME__: JSON.stringify(name),

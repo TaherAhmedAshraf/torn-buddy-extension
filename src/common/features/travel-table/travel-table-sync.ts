@@ -2,7 +2,7 @@ import { fetchData } from "@common/utilities/connections/api-fetcher";
 import { RUNTIME_INFORMATION } from "@common/utilities/context";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { logger } from "@common/utilities/logging/logger";
-import { settings } from "@common/utilities/storage/database";
+import { api, settings } from "@common/utilities/storage/database";
 import { getPageStatus, isAbroad } from "@common/utilities/torn";
 import { TO_MILLIS } from "@common/utilities/utilities";
 import { ExecutionTiming, Feature } from "@features/feature";
@@ -33,7 +33,7 @@ function syncData(items: SyncItem[], country: string) {
 					author_id: 2114440,
 				}
 			: {
-					client: "TornTools",
+					client: "Torn Buddy",
 					author_name: "Mephiles",
 					author_id: 2087524,
 				}),
@@ -42,6 +42,13 @@ function syncData(items: SyncItem[], country: string) {
 		items,
 	};
 
+	if (settings.external.tornbuddy && api.tornbuddy.key) {
+		fetchData("tornbuddy", { section: "api/ext/report", method: "POST", body: { country, items } })
+			.then((response) => logger.info("Updated Torn Buddy abroad stock.", response))
+			.catch((error) => {
+				logger.warn("Failed to update Torn Buddy abroad stock.", error);
+			});
+	}
 	if (settings.external.yata) {
 		fetchData("yata", { section: "travel/import/", method: "POST", body: data })
 			.then((response) => logger.info("Updated YATA abroad prices.", response))
@@ -83,11 +90,19 @@ export default class TravelSyncFeature extends Feature {
 	}
 
 	override storageKeys() {
-		return ["settings.pages.travel.table", "settings.external.yata", "settings.external.prometheus", "settings.external.tornintel"];
+		return [
+			"settings.pages.travel.table",
+			"settings.external.tornbuddy",
+			"api.tornbuddy.key",
+			"settings.external.yata",
+			"settings.external.prometheus",
+			"settings.external.tornintel",
+		];
 	}
 
 	override requirements() {
-		if (!settings.external.yata && !settings.external.prometheus && !settings.external.tornintel) return "Prometheus, Torn Intel and YATA not enabled";
+		if (!(settings.external.tornbuddy && api.tornbuddy.key) && !settings.external.yata && !settings.external.prometheus && !settings.external.tornintel)
+			return "Torn Buddy, Prometheus, Torn Intel and YATA not enabled";
 
 		return true;
 	}

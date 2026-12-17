@@ -33541,7 +33541,7 @@ export const STATIC_ITEMS: StaticItems = [
 		id: 1416,
 		name: "DeKleineKobini's Keepsake",
 		description:
-			"DeKleineKobini is one of the game’s great collaborators, working with countless developers to create a range of tools that augment and improve Torn’s features. He’s perhaps best known for his work on TornTools, where he took over from its creator, Mephiles, and shaped it into the essential extension it is today. So, next time you use TT to block the latest DUDE wannabe on the forums, you’ll know who to thank. Beyond TornTools, DKK has built numerous scripts on his own and contributed extensively to the community's understanding of the API, paving the way for others to build and innovate just as he has.",
+			"DeKleineKobini is one of the game’s great collaborators, working with countless developers to create a range of tools that augment and improve Torn’s features. He’s perhaps best known for his work on Torn Buddy, where he took over from its creator, Mephiles, and shaped it into the essential extension it is today. So, next time you use TT to block the latest DUDE wannabe on the forums, you’ll know who to thank. Beyond Torn Buddy, DKK has built numerous scripts on his own and contributed extensively to the community's understanding of the API, paving the way for others to build and innovate just as he has.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1416/large.png",
@@ -33601,7 +33601,7 @@ export const STATIC_ITEMS: StaticItems = [
 		id: 1419,
 		name: "Mephiles' Keepsake",
 		description:
-			"TornTools quickly became the most popular extension upon its creation by Mephiles, offering a wealth of features that provided players with new functions, data, and quality-of-life improvements to ease Torn’s more repetitive tasks. But perhaps the most crucial decision Mephiles made was to keep TornTools open source, allowing others to build upon his work even in his absence. This collaborative spirit lives on, with numerous developers stepping in to apply updates—transforming TornTools into a 'Frankentool' that continues to evolve with the community’s needs.",
+			"Torn Buddy quickly became the most popular extension upon its creation by Mephiles, offering a wealth of features that provided players with new functions, data, and quality-of-life improvements to ease Torn’s more repetitive tasks. But perhaps the most crucial decision Mephiles made was to keep Torn Buddy open source, allowing others to build upon his work even in his absence. This collaborative spirit lives on, with numerous developers stepping in to apply updates—transforming Torn Buddy into a 'Frankentool' that continues to evolve with the community’s needs.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1419/large.png",
@@ -69610,7 +69610,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		id: 1416,
 		name: "DeKleineKobini's Keepsake",
 		description:
-			"DeKleineKobini is one of the game’s great collaborators, working with countless developers to create a range of tools that augment and improve Torn’s features. He’s perhaps best known for his work on TornTools, where he took over from its creator, Mephiles, and shaped it into the essential extension it is today. So, next time you use TT to block the latest DUDE wannabe on the forums, you’ll know who to thank. Beyond TornTools, DKK has built numerous scripts on his own and contributed extensively to the community's understanding of the API, paving the way for others to build and innovate just as he has.",
+			"DeKleineKobini is one of the game’s great collaborators, working with countless developers to create a range of tools that augment and improve Torn’s features. He’s perhaps best known for his work on Torn Buddy, where he took over from its creator, Mephiles, and shaped it into the essential extension it is today. So, next time you use TT to block the latest DUDE wannabe on the forums, you’ll know who to thank. Beyond Torn Buddy, DKK has built numerous scripts on his own and contributed extensively to the community's understanding of the API, paving the way for others to build and innovate just as he has.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1416/large.png",
@@ -69670,7 +69670,7 @@ export const STATIC_ITEM_MAP: StaticItemMap = {
 		id: 1419,
 		name: "Mephiles' Keepsake",
 		description:
-			"TornTools quickly became the most popular extension upon its creation by Mephiles, offering a wealth of features that provided players with new functions, data, and quality-of-life improvements to ease Torn’s more repetitive tasks. But perhaps the most crucial decision Mephiles made was to keep TornTools open source, allowing others to build upon his work even in his absence. This collaborative spirit lives on, with numerous developers stepping in to apply updates—transforming TornTools into a 'Frankentool' that continues to evolve with the community’s needs.",
+			"Torn Buddy quickly became the most popular extension upon its creation by Mephiles, offering a wealth of features that provided players with new functions, data, and quality-of-life improvements to ease Torn’s more repetitive tasks. But perhaps the most crucial decision Mephiles made was to keep Torn Buddy open source, allowing others to build upon his work even in his absence. This collaborative spirit lives on, with numerous developers stepping in to apply updates—transforming Torn Buddy into a 'Frankentool' that continues to evolve with the community’s needs.",
 		effect: null,
 		requirement: null,
 		image: "https://www.torn.com/images/items/1419/large.png",

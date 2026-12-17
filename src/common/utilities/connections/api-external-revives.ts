@@ -195,7 +195,7 @@ interface ReviveResponse {
 }
 
 export function doRequestRevive(id: string, name: string, country: string, faction: string | null) {
-	const source = `TornTools v${browser.runtime.getManifest().version}`;
+	const source = `Torn Buddy v${browser.runtime.getManifest().version}`;
 
 	const providerName = settings.pages.global.reviveProvider || "";
 	const provider = REVIVE_PROVIDERS.find((p) => p.provider === providerName);

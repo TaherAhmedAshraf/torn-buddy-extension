@@ -9,6 +9,17 @@
 	<PreferenceSectionCard>By enabling these services, you agree to the usage of these services as they are provided.</PreferenceSectionCard>
 
 	<ExternalServiceCard
+		title="Torn Buddy"
+		description="Restock forecasts and travel data. Your Torn API key is not sent; Torn Buddy uses its own connection token."
+		path="settings.external.tornbuddy"
+		enableLabel="Enable Torn Buddy"
+		origin={"tornbuddy"}
+		links={[{ label: "Connect", href: `${__TB_SERVER__}extension` }]}
+		keyPath="api.tornbuddy.key"
+		keyDescription="Filled in for you when you press Connect extension on Torn Buddy's Browser extension page."
+	/>
+
+	<ExternalServiceCard
 		title="TornStats"
 		description="Your API key is used to authenticate."
 		path="settings.external.tornstats"
@@ -63,7 +74,7 @@
 			{ label: "Terms of Service", href: "https://weav3r.dev/terms-of-service" },
 		]}
 		keyPath="api.tornw3b.key"
-		keyDescription="Only used for TornW3B when key sending is enabled. Leave empty to use your TornTools key."
+		keyDescription="Only used for TornW3B when key sending is enabled. Leave empty to use your Torn Buddy key."
 	>
 		{#snippet children()}
 			<StorageSwitch

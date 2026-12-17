@@ -13,12 +13,17 @@
 			<StorageSwitch
 				path="settings.pages.travel.table"
 				label="Show a table of all countries with their item and stocks"
-				externalServices={["prometheus", "tornintel", "yata"]}
+				externalServices={["tornbuddy", "prometheus", "tornintel", "yata"]}
 			>
 				{#snippet titleAction()}
 					<PriorityServiceConfiguration
 						title="Travel Data"
 						services={[
+							{
+								name: "Torn Buddy",
+								pathEnabled: "settings.servicePreferences.travelData.tornbuddy.enabled",
+								pathPriority: "settings.servicePreferences.travelData.tornbuddy.priority",
+							},
 							{
 								name: "Prometheus",
 								pathEnabled: "settings.servicePreferences.travelData.prometheus.enabled",
@@ -57,6 +62,11 @@
 	<PreferenceSectionCard title="Abroad">
 		<PreferenceSettingGroup>
 			<StorageSwitch path="settings.pages.travel.travelProfits" label="Show profits of items in market" />
+			<StorageSwitch
+				path="settings.pages.travel.tornBuddyRestock"
+				label="Show when each item next restocks (Torn Buddy)"
+				externalServices={["tornbuddy"]}
+			/>
 			<StorageSwitch path="settings.pages.travel.fillMax" label="Show fill max button">
 				<StorageSwitch path="settings.pages.travel.autoFillMax" label="Automatically fill max amount of stock" />
 			</StorageSwitch>

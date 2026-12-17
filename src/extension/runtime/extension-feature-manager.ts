@@ -462,7 +462,7 @@ export class ExtensionFeatureManager implements FeatureManager {
 									children: [PHBoldCopy()],
 									events: {
 										click: () => {
-											toClipboard(`TornTools ${findElement("#tt-page-status .error-messages").innerText}`);
+											toClipboard(`Torn Buddy ${findElement("#tt-page-status .error-messages").innerText}`);
 										},
 									},
 								}),

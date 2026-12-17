@@ -15,7 +15,7 @@ function hideCasinoGames() {
 					elementBuilder({
 						type: "span",
 						class: styles.ttMsg,
-						text: "Some games have been removed by TornTools. They can be re-enabled in TornTools' settings.",
+						text: "Some games have been removed by Torn Buddy. They can be re-enabled in Torn Buddy' settings.",
 					}),
 				],
 			}),

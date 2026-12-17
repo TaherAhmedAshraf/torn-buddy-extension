@@ -35,14 +35,14 @@ function handlePopoutClass() {
 export async function handleTheme() {
 	await loadDatabase();
 
-	document.documentElement.style.setProperty("--tt-theme-color", settings.themes.containers !== "alternative" ? "#fff" : "#acea00");
+	document.documentElement.style.setProperty("--tt-theme-color", settings.themes.containers !== "alternative" ? "#fff" : "#8cc4ff");
 	document.documentElement.style.setProperty(
 		"--tt-theme-background",
 		settings.themes.containers !== "alternative" ? "var(--tt-background-green)" : "var(--tt-background-alternative)",
 	);
 	storageListeners.settings.push((oldSettings) => {
 		if (!oldSettings?.themes || !settings?.themes || oldSettings.themes.containers !== settings.themes.containers) {
-			document.documentElement.style.setProperty("--tt-theme-color", settings.themes.containers !== "alternative" ? "#fff" : "#acea00");
+			document.documentElement.style.setProperty("--tt-theme-color", settings.themes.containers !== "alternative" ? "#fff" : "#8cc4ff");
 			document.documentElement.style.setProperty(
 				"--tt-theme-background",
 				settings.themes.containers !== "alternative" ? "var(--tt-background-green)" : "var(--tt-background-alternative)",

@@ -8,6 +8,9 @@ import type { UserManifest } from "wxt";
 const APPEND_COMMIT_HASH_ENV = "APPEND_COMMIT_HASH";
 const ENVIRONMENT_ENV = "TT_ENV";
 const WXT_ZIP_COMMAND = "zip";
+/** Torn Buddy's address. TB_SERVER=http://localhost:3000/ builds against a local copy. */
+const TB_SERVER = (process.env.TB_SERVER ?? "https://torn-buddy.onrender.com/").replace(/\/?$/, "/");
+const TB_ORIGIN = `${new URL(TB_SERVER).origin}/*`;
 
 function shouldAppendCommitHash() {
 	const envValue = process.env[APPEND_COMMIT_HASH_ENV];
@@ -49,6 +52,7 @@ export default defineConfig({
 	vite: (env) => ({
 		define: {
 			// Zip artifacts are release builds; plain production builds default to beta. TT_ENV overrides.
+			__TB_SERVER__: JSON.stringify(TB_SERVER),
 			__TT_ENV__: JSON.stringify(
 				process.env[ENVIRONMENT_ENV] ?? (env.mode === "development" ? "development" : process.argv.includes(WXT_ZIP_COMMAND) ? "production" : "beta"),
 			),
@@ -93,12 +97,12 @@ export default defineConfig({
 	manifest: ({ browser }): UserManifest => {
 		// noinspection JSDeprecatedSymbols
 		const manifest: UserManifest = {
-			name: "TornTools",
-			description: "Several tools for Torn.",
+			name: "Torn Buddy",
+			description: "Torn Buddy inside Torn: restock forecasts, travel and faction tools, and the full TornTools feature set it is based on.",
 			/* oxlint-disable typescript/no-deprecated -- Firefox still supports the `author` key; only Chrome/Chrome Web Store ignore it */
 			// @ts-expect-error Discouraged notation, but supported.
-			author: "Gregor Kaljulaid - Mephiles[2087524]",
-			host_permissions: ["https://torn.com/"],
+			author: "Torn Buddy, based on TornTools by Gregor Kaljulaid - Mephiles[2087524] and contributors",
+			host_permissions: ["https://torn.com/", TB_ORIGIN],
 			optional_host_permissions: [
 				"https://www.tornstats.com/",
 				"https://yata.yt/",

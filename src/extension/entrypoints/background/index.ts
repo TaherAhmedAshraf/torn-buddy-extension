@@ -59,7 +59,7 @@ async function noticeStorageProblems() {
 	await browser.notifications.create("torntools-storage-problems", {
 		type: "basic",
 		iconUrl: browser.runtime.getURL("/images/icon_128.png"),
-		title: "TornTools couldn't read your saved data",
+		title: "Torn Buddy couldn't read your saved data",
 		message: "Some settings or data may be missing. Open Settings, then About, to repair it.",
 	});
 }

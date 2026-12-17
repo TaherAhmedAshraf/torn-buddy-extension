@@ -29,7 +29,11 @@ export function setSourceContext(provider: FrameContextProvider): void {
 	sourceContext = provider;
 }
 
+/** Torn Buddy: remote logging goes to TornTools' own server, so this fork never turns it on. */
+const REMOTE_LOGGING_AVAILABLE = false;
+
 export function registerRemoteLoggingSink(isBackground: boolean): void {
+	if (!REMOTE_LOGGING_AVAILABLE) return;
 	setLogSink((entry) => void forwardRemoteLog(entry, isBackground));
 }
 
@@ -48,6 +52,7 @@ async function forwardRemoteLog(entry: LogSinkEvent, isBackground: boolean): Pro
 }
 
 export function enqueueRemoteLog(entry: SerializedLogEntry): void {
+	if (!REMOTE_LOGGING_AVAILABLE) return;
 	if (queue.length >= MAX_QUEUE_SIZE) queue.shift();
 	queue.push(entry);
 	void flushRemoteLogs();

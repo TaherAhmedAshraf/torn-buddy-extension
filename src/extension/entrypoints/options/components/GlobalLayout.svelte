@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { FETCH_PLATFORMS } from "@common/utilities/connections/api-fetcher";
 	import { exposeDebugObjects } from "@common/utilities/pages-debug";
 	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
 	import { Separator } from "@svelte/components/ui/separator";
@@ -15,7 +16,6 @@
 	const { children }: { children: Snippet } = $props();
 
 	const navigation = [
-		{ name: "Changelog", path: "/changelog" },
 		{ name: "Preferences", path: "/preferences", activePath: /^\/preferences(?:\/.*)?$/ },
 		{ name: "Export", path: "/export" },
 		{ name: "About", path: "/about" },
@@ -45,6 +45,11 @@
 <Tooltip.Provider>
 	<div class="flex min-h-screen flex-col">
 		<header class="flex items-center justify-center gap-5 px-5 py-2">
+			<a href={`${FETCH_PLATFORMS.tornbuddy}`} target="_blank" rel="noreferrer" class="flex items-center gap-2 font-semibold">
+				<img src="/icons/32.png" alt="" class="size-6" />
+				<span>Torn <span class="text-primary">Buddy</span></span>
+			</a>
+			<div class="h-6 w-px bg-gray-300 dark:bg-gray-600"></div>
 			<nav aria-label="Primary">
 				<ul class="flex gap-4">
 					{#each navigation as item (item.path)}

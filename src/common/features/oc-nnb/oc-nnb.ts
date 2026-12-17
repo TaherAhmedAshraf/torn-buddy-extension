@@ -37,7 +37,7 @@ async function startFeature() {
 
 async function showNNB() {
 	const data = await loadData().catch((error) => {
-		logger.error("Unhandled error. Report this to the TornTools developers!", error);
+		logger.error("Unhandled error. Report this to the Torn Buddy developers!", error);
 		return false;
 	});
 	if (!data) return;

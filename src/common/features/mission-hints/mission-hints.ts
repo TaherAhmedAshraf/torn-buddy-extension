@@ -352,14 +352,15 @@ async function showHints() {
 			hint = mission.hint ? elementBuilder({ type: "span", html: mission.hint }) : null;
 		} else if (title.includes("{name}")) {
 			task = "You are using a conflicting script.";
-			hint = "Please remove the script that changes the mission title or contact the TornTools developers.";
+			hint = "Please remove the script that changes the mission title or contact the Torn Buddy developers.";
 		} else {
 			task = "Couldn't find information for this mission. One known cause would be a conflicting script.";
-			hint = "Please remove the script that changes the mission title or contact the TornTools developers. Otherwise, contact the TornTools developers.";
+			hint =
+				"Please remove the script that changes the mission title or contact the Torn Buddy developers. Otherwise, contact the Torn Buddy developers.";
 		}
 
 		const children = [
-			elementBuilder({ type: "h6", class: "tt-mission-title", text: "TornTools Mission Information" }),
+			elementBuilder({ type: "h6", class: "tt-mission-title", text: "Torn Buddy Mission Information" }),
 			elementBuilder({ type: "span", children: [elementBuilder({ type: "b", text: "Task: " }), task] }),
 		];
 		if (hint) {

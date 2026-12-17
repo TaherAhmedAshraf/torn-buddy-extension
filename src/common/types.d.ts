@@ -2,6 +2,8 @@
 export declare global {
 	// Replaced at build time with the build environment (see wxt.config.ts and tools/build-userscripts.ts).
 	const __TT_ENV__: "development" | "beta" | "production";
+	/** Torn Buddy's address, ending in "/". Set at build time with TB_SERVER. */
+	const __TB_SERVER__: string;
 
 	// Replaced at build time with this userscript's metadata (see tools/build-userscripts.ts).
 	// TornPDA provides an empty GM.info.script, so these are the reliable source for the script's identity.

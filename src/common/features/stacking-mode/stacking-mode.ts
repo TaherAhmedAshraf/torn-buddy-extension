@@ -72,7 +72,7 @@ async function disableUsage() {
 		return elementBuilder({
 			type: "div",
 			class: "tt-stack-block",
-			children: [elementBuilder({ type: "span", text: "TornTools - You've enabled stacking mode." })],
+			children: [elementBuilder({ type: "span", text: "Torn Buddy - You've enabled stacking mode." })],
 		});
 	}
 

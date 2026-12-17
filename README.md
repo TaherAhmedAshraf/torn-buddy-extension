@@ -1,3 +1,21 @@
+# Torn Buddy extension
+
+**This is a modified version of [TornTools](https://github.com/Mephiles/torntools_extension)**, by Mephiles and the TornTools team, distributed under the same
+GNU General Public License v3 (see `LICENSE.md`). It is not made or supported by the TornTools team: report problems to Torn Buddy, not to them.
+
+Changes from TornTools, from December 2026:
+
+- Signs in with a Torn Buddy API key (created on Torn Buddy's Browser extension page) instead of a Torn API key.
+- Torn Buddy restock forecasts in foreign shops, Torn Buddy as the first travel-data provider, and stock sharing to Torn Buddy.
+- Torn Buddy name, icon and colours; remote error logging (which reports to TornTools' server) is turned off.
+
+Build: `bun install`, then `bun run build:chrome`. `bun run tb:release` writes the Chrome zip into a Torn Buddy checkout next to this one. Set
+`TB_SERVER=http://localhost:3000/` to build against a local Torn Buddy.
+
+---
+
+The original TornTools README follows.
+
 <div style="display:inline-block;vertical-align:top;">
     <img align="left" alt="icon" src="public/images/icon_48.png">
 </div>

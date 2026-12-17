@@ -30,6 +30,7 @@ export const FETCH_PLATFORMS = {
 	tornintel: "https://torn-intel.com/",
 	playground_torntools: "https://torntools.tornplayground.eu/",
 	tornprobability: "https://tornprobability.com:3000/",
+	tornbuddy: typeof __TB_SERVER__ !== "undefined" ? __TB_SERVER__ : "https://torn-buddy.onrender.com/",
 } as const;
 
 export type FetchLocation = keyof typeof FETCH_PLATFORMS;
@@ -217,6 +218,10 @@ function buildHeaders(location: FetchLocation, options: FetchOptions): Record<st
 	if (location === "tornv2") {
 		headers["Authorization"] = `ApiKey ${options.key || api.torn.key}`;
 		headers["X-Http-Status-Codes"] = "true";
+	}
+
+	if (location === "tornbuddy" && (options.key || api.tornbuddy.key)) {
+		headers["Authorization"] = `Bearer ${options.key || api.tornbuddy.key}`;
 	}
 
 	if (location === "tornw3b" && options.includeKey) {

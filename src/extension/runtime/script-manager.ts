@@ -245,6 +245,7 @@ import StockAcronymsFeature from "@features/stock-acronyms/stock-acronyms";
 import StocksFilterFeature from "@features/stocks-filter/stocks-filter";
 import StocksMoneyInputFeature from "@features/stocks-money-input/stocks-money-input";
 import TargetFilterFeature from "@features/target-filter/target-filter";
+import TornBuddyRestockFeature from "@features/torn-buddy-restock/torn-buddy-restock";
 import TotalChallengeContributionsFeature from "@features/total-challenge-contributions/total-challenge-contributions";
 import TotalItemCostFeature from "@features/total-item-cost/total-item-cost";
 import TotalPortfolioValueFeature from "@features/total-portfolio-value/total-portfolio-value";
@@ -361,6 +362,7 @@ export async function scriptManager() {
 		FEATURE_MANAGER.registerFeature(new TravelCooldownsFeature());
 		FEATURE_MANAGER.registerFeature(new TravelFillMaxFeature());
 		FEATURE_MANAGER.registerFeature(new TravelItemProfitsFeature());
+		FEATURE_MANAGER.registerFeature(new TornBuddyRestockFeature());
 		FEATURE_MANAGER.registerFeature(new TravelTabTitleTimerFeature());
 		FEATURE_MANAGER.registerFeature(new HideTravelInventoryFeature());
 	} else if (page === "rehab") {

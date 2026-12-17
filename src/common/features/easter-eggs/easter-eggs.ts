@@ -34,7 +34,7 @@ async function enableDetector() {
 
 async function highlightEgg(egg: Element) {
 	if (settings.pages.competitions.easterEggsAlert) {
-		alert("TornTools detected an easter egg on this page.");
+		alert("Torn Buddy detected an easter egg on this page.");
 	}
 
 	const locationText = calculateLocation(await requireElement(`${EGG_SELECTOR} img`));

@@ -6,7 +6,7 @@
 
 	const { notification }: { notification: TTFullNotification } = $props();
 
-	const displayTitle = $derived(notification.title.replace("TornTools - ", ""));
+	const displayTitle = $derived(notification.title.replace("Torn Buddy - ", ""));
 </script>
 
 <Card size="sm" class="py-2!">

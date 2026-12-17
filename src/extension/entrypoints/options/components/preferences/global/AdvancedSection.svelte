@@ -5,7 +5,6 @@
 	import PreferenceSettingGroup from "../PreferenceSettingGroup.svelte";
 	import StorageSelect from "../StorageSelect.svelte";
 	import StorageSwitch from "../StorageSwitch.svelte";
-	import RemoteLoggingCard from "./RemoteLoggingCard.svelte";
 </script>
 
 <PreferenceSectionCard title="Debug Information">
@@ -31,7 +30,7 @@
 	</div>
 </PreferenceSectionCard>
 
-<RemoteLoggingCard />
+<!-- Torn Buddy: remote logging reports to TornTools' server, so it is not offered in this fork. -->
 
 {#if ENABLE_PLAYGROUND_TORNTOOLS && ENABLE_INFORMATION_REPORTING}
 	<PreferenceSectionCard title="Information Reporting">

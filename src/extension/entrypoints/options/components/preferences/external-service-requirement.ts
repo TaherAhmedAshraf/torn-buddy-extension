@@ -1,4 +1,7 @@
 export const SERVICE_DETAILS = {
+	tornbuddy: {
+		name: "Torn Buddy",
+	},
 	tornstats: {
 		name: "TornStats",
 		icon: "/images/svg-icons/tornstats.svg",

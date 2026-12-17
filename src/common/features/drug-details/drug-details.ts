@@ -166,7 +166,7 @@ async function showDetails(id: number, partialOptions: Partial<DrugDetailsOption
 			const filteredMutations = mutations.filter(
 				(mutation) =>
 					Array.from(mutation.addedNodes).some((node) => isElement(node) && node.classList.contains("info-wrap")) ||
-					Array.from(mutation.removedNodes).some((node) => isHTMLElement(node) && node.dataset?.addedBy === "TornTools"),
+					Array.from(mutation.removedNodes).some((node) => isHTMLElement(node) && node.dataset?.addedBy === "Torn Buddy"),
 			);
 			if (!filteredMutations.length) return;
 
@@ -237,7 +237,7 @@ function appendEffect(parent: Element, text: string, variant: "pro" | "con", ext
 			type: "div",
 			class: [styles.itemEffect, styles[variant], extraClass],
 			text,
-			dataset: { addedBy: "TornTools" },
+			dataset: { addedBy: "Torn Buddy" },
 		}),
 	);
 }

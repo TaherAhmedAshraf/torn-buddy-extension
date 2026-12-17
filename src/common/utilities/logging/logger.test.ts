@@ -28,11 +28,11 @@ describe("logger", () => {
 		it("should prefer the build-time script name", () => {
 			const spies = captureConsole();
 			setLogLevel("debug");
-			(globalThis as any).__TT_SCRIPT_NAME__ = "TORN: TornTools - Test Script BETA";
+			(globalThis as any).__TT_SCRIPT_NAME__ = "TORN: Torn Buddy - Test Script BETA";
 
 			logger.info("hello");
 
-			expect(spies.log).toHaveBeenCalledWith("[TornTools - Test Script BETA] hello");
+			expect(spies.log).toHaveBeenCalledWith("[Torn Buddy - Test Script BETA] hello");
 		});
 	});
 
@@ -80,7 +80,7 @@ describe("logger", () => {
 			logger.withSection("Feature").withRemoteContext({ filename: "x.js", lineno: 1 }).error("boom");
 
 			expect(sink).toHaveBeenCalledWith(expect.objectContaining({ level: "error", section: "Feature", args: ["boom", { filename: "x.js", lineno: 1 }] }));
-			expect(spies.error).toHaveBeenCalledWith("[TornTools - Feature] boom");
+			expect(spies.error).toHaveBeenCalledWith("[Torn Buddy - Feature] boom");
 		});
 	});
 
@@ -92,7 +92,7 @@ describe("logger", () => {
 
 			logger.warn("warning");
 
-			expect(spies.warn).toHaveBeenCalledWith("[TornTools] warning");
+			expect(spies.warn).toHaveBeenCalledWith("[Torn Buddy] warning");
 			expect(sink).toHaveBeenCalledTimes(1);
 		});
 
@@ -159,7 +159,7 @@ describe("logger", () => {
 
 			logger.to("local").force.info("forced");
 
-			expect(spies.log).toHaveBeenCalledWith("[TornTools] forced");
+			expect(spies.log).toHaveBeenCalledWith("[Torn Buddy] forced");
 		});
 
 		it("should not let force forward info to the sink", () => {
@@ -178,7 +178,7 @@ describe("logger", () => {
 
 			logger.withSection("Feature").to("local").error("boom");
 
-			expect(spies.error).toHaveBeenCalledWith("[TornTools - Feature] boom");
+			expect(spies.error).toHaveBeenCalledWith("[Torn Buddy - Feature] boom");
 			expect(sink).not.toHaveBeenCalled();
 		});
 	});
@@ -269,7 +269,7 @@ describe("logger", () => {
 
 			logger.error("boom", new Error("x"));
 
-			expect(spies.error).toHaveBeenCalledWith("[TornTools] boom", expect.any(Error));
+			expect(spies.error).toHaveBeenCalledWith("[Torn Buddy] boom", expect.any(Error));
 		});
 
 		it("should add the prefix as its own argument for non-string first arguments", () => {
@@ -279,7 +279,7 @@ describe("logger", () => {
 			const error = new Error("x");
 			logger.error(error);
 
-			expect(spies.error).toHaveBeenCalledWith("[TornTools]", error);
+			expect(spies.error).toHaveBeenCalledWith("[Torn Buddy]", error);
 		});
 
 		it("should work as a direct callback", async () => {
@@ -289,7 +289,7 @@ describe("logger", () => {
 			const error = new Error("x");
 			await Promise.reject(error).catch(logger.error);
 
-			expect(spies.error).toHaveBeenCalledWith("[TornTools]", error);
+			expect(spies.error).toHaveBeenCalledWith("[Torn Buddy]", error);
 		});
 	});
 
@@ -300,7 +300,7 @@ describe("logger", () => {
 
 			logger.withSection("FeatureManager").info("Registered new feature.");
 
-			expect(spies.log).toHaveBeenCalledWith("[TornTools - FeatureManager] Registered new feature.");
+			expect(spies.log).toHaveBeenCalledWith("[Torn Buddy - FeatureManager] Registered new feature.");
 		});
 
 		it("should not affect the base logger", () => {
@@ -310,18 +310,18 @@ describe("logger", () => {
 			logger.withSection("FeatureManager").info("x");
 			logger.info("y");
 
-			expect(spies.log).toHaveBeenCalledWith("[TornTools] y");
+			expect(spies.log).toHaveBeenCalledWith("[Torn Buddy] y");
 		});
 
 		it("should combine with the userscript name", () => {
 			const spies = captureConsole();
 			setLogLevel("debug");
-			(globalThis as any).GM = { info: { script: { name: "TORN: TornTools - City Items" } } };
+			(globalThis as any).GM = { info: { script: { name: "TORN: Torn Buddy - City Items" } } };
 
 			try {
 				logger.withSection("FeatureManager").warn("something");
 
-				expect(spies.warn).toHaveBeenCalledWith("[TornTools - City Items - FeatureManager] something");
+				expect(spies.warn).toHaveBeenCalledWith("[Torn Buddy - City Items - FeatureManager] something");
 			} finally {
 				delete (globalThis as any).GM;
 			}
@@ -336,8 +336,8 @@ describe("logger", () => {
 			logger.force.info("forced");
 			logger.force.debug("also forced");
 
-			expect(spies.log).toHaveBeenCalledWith("[TornTools] forced");
-			expect(spies.debug).toHaveBeenCalledWith("[TornTools] also forced");
+			expect(spies.log).toHaveBeenCalledWith("[Torn Buddy] forced");
+			expect(spies.debug).toHaveBeenCalledWith("[Torn Buddy] also forced");
 		});
 
 		it("should still respect the arguments and prefix", () => {
@@ -346,7 +346,7 @@ describe("logger", () => {
 
 			logger.force.warn("boom", new Error("x"));
 
-			expect(spies.warn).toHaveBeenCalledWith("[TornTools] boom", expect.any(Error));
+			expect(spies.warn).toHaveBeenCalledWith("[Torn Buddy] boom", expect.any(Error));
 		});
 
 		it("should compose with sections", () => {
@@ -356,8 +356,8 @@ describe("logger", () => {
 			logger.withSection("FeatureManager").force.info("forced");
 			logger.force.withSection("FeatureManager").info("forced the other way");
 
-			expect(spies.log).toHaveBeenCalledWith("[TornTools - FeatureManager] forced");
-			expect(spies.log).toHaveBeenCalledWith("[TornTools - FeatureManager] forced the other way");
+			expect(spies.log).toHaveBeenCalledWith("[Torn Buddy - FeatureManager] forced");
+			expect(spies.log).toHaveBeenCalledWith("[Torn Buddy - FeatureManager] forced the other way");
 		});
 
 		it("should omit the prefix when withoutPrefix is used", () => {

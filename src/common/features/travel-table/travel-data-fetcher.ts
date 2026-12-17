@@ -1,7 +1,8 @@
 import { fetchData } from "@common/utilities/connections/api-fetcher";
 import type { PrometheusTravelResponse, TornIntelTravelResponse, YATATravelResponse } from "@common/utilities/connections/api.types";
 import { executePriorityServices, PriorityService } from "@common/utilities/priority-services";
-import { settings } from "@common/utilities/storage/database";
+import { api, settings } from "@common/utilities/storage/database";
+import { fetchTornBuddyTravel } from "@features/torn-buddy-restock/torn-buddy-data";
 
 export type TravelStock = Record<
 	string,
@@ -27,6 +28,7 @@ interface TravelDataFetchResult {
 
 export async function fetchTravelData(): Promise<TravelData> {
 	const services: PriorityService<TravelDataFetchResult>[] = [
+		new TornBuddyTravelDataFetcher(),
 		new PrometheusTravelDataFetcher(),
 		new TornIntelTravelDataFetcher(),
 		new YATATravelDataFetcher(),
@@ -37,6 +39,34 @@ export async function fetchTravelData(): Promise<TravelData> {
 	return {
 		stocks: outcome.result?.stocks ?? null,
 	};
+}
+
+class TornBuddyTravelDataFetcher extends PriorityService<TravelDataFetchResult> {
+	readonly name = "Torn Buddy";
+
+	enabled(): boolean {
+		return settings.external.tornbuddy && !!api.tornbuddy.key && settings.servicePreferences.travelData.tornbuddy.enabled;
+	}
+
+	priority(): number {
+		return settings.servicePreferences.travelData.tornbuddy.priority;
+	}
+
+	async execute(): Promise<TravelDataFetchResult> {
+		try {
+			const result = await fetchTornBuddyTravel();
+			const stocks: TravelStock = {};
+			for (const destination of result.destinations) {
+				stocks[destination.dest] = {
+					update: Math.max(0, ...destination.items.map((item) => item.seenAt ?? 0)),
+					stocks: destination.items.map((item) => ({ id: item.id, name: item.name, quantity: item.qty, cost: item.cost })),
+				};
+			}
+			return { stocks, timestamp: result.generatedAt };
+		} catch (error: any) {
+			throw { service: "Torn Buddy", message: `Unknown - ${JSON.stringify(error)}` };
+		}
+	}
 }
 
 class PrometheusTravelDataFetcher extends PriorityService<TravelDataFetchResult> {

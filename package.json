@@ -28,7 +28,8 @@
 		"static-items": "bun tools/update-static-items.ts",
 		"docs:dev": "astro dev --root docs",
 		"docs:build": "astro build --root docs",
-		"docs:preview": "astro preview --root docs"
+		"docs:preview": "astro preview --root docs",
+		"tb:release": "TT_ENV=production bun run build:chrome && rm -f ../torn-buddy/public/torn-buddy-extension.zip && cd .output/chrome-mv3 && zip -qr -X ../../../torn-buddy/public/torn-buddy-extension.zip . -x '*.map'"
 	},
 	"dependencies": {
 		"@phosphor-icons/core": "^2.1.1",

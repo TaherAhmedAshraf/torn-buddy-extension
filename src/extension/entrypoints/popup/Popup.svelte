@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { refreshTornBuddyConnection } from "@common/utilities/connections/torn-buddy";
+	import { api, loadDatabase } from "@common/utilities/storage/database";
 	import { onMount } from "svelte";
 	import Router, { replace, router } from "svelte-spa-router";
 	import Calculator from "./components/calculator/Calculator.svelte";
@@ -26,7 +28,7 @@
 	const startupPath = $derived.by(() => {
 		if (!$settingsStore || !$apiStore) return null;
 
-		return getStartupPath($settingsStore, !!$apiStore?.torn?.key);
+		return getStartupPath($settingsStore, !!$apiStore?.torn?.key && !!$apiStore?.tornbuddy?.key);
 	});
 
 	$effect(() => {
@@ -41,6 +43,10 @@
 
 	onMount(() => {
 		initializeDatabaseStore();
+		// If Torn rejects the key, the user may have changed it on Torn Buddy: fetch it again.
+		void loadDatabase().then(() => {
+			if (api.torn.error) void refreshTornBuddyConnection();
+		});
 	});
 </script>
 

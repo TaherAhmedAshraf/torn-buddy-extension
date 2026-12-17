@@ -7,9 +7,10 @@
 	--tt-color-green--30: rgba(0, 165, 0, 0.3);
 	--tt-color-green--40: rgba(0, 165, 0, 0.4);
 
-	--tt-background-torn-gray: repeating-linear-gradient(90deg, #627e0d, #627e0d 2px, #6e8820 0, #6e8820 4px);
+	--tt-background-torn-gray: repeating-linear-gradient(90deg, #1a5bc4, #1a5bc4 2px, #1f6feb 0, #1f6feb 4px);
 
-	--tt-background-green: repeating-linear-gradient(90deg, #627e0d, #627e0d 2px, #6e8820 0, #6e8820 4px);
+	/* Torn Buddy blue for the boxes added to Torn's pages (was TornTools' green). */
+	--tt-background-green: repeating-linear-gradient(90deg, #1a5bc4, #1a5bc4 2px, #1f6feb 0, #1f6feb 4px);
 	--tt-background-alternative: repeating-linear-gradient(90deg, #242424, #242424 2px, #2e2e2e 0, #2e2e2e 4px);
 }
 

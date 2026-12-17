@@ -14,7 +14,7 @@ async function addDebugInfo() {
 
 	const addDebugInfoBtn = elementBuilder({
 		type: "button",
-		text: "Add TornTools Debug Info",
+		text: "Add Torn Buddy Debug Info",
 		id: "tt-debug-info-btn",
 		class: "tt-btn",
 		events: {
@@ -27,7 +27,7 @@ async function addDebugInfo() {
 				if (!debugInfo) {
 					const manifest = browser.runtime.getManifest();
 					const version = manifest.version_name ?? manifest.version;
-					const ttVersion = `TornTools version: ${version}`;
+					const ttVersion = `Torn Buddy version: ${version}`;
 
 					if (navigator.userAgentData) {
 						// Chrome and others
