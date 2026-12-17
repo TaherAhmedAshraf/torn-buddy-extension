@@ -3,7 +3,7 @@ import { findElement } from "@common/utilities/dom/find-elements";
 import { requireSidebar } from "@common/utilities/dom/requires";
 import { addCustomListener, EVENT_CHANNELS } from "@common/utilities/events";
 import { PHBoldArrowBendUpLeft } from "@common/utilities/icons/phosphor-icons";
-import { torntools } from "@common/utilities/icons/torntools";
+import { tornBuddy } from "@common/utilities/icons/torn-buddy";
 import { settings } from "@common/utilities/storage/database";
 import { isPageWithSidebar } from "@common/utilities/torn";
 import { Feature } from "@features/feature";
@@ -31,7 +31,7 @@ async function addLink() {
 		elementBuilder({
 			type: "div",
 			class: [styles.settings, "pill"],
-			children: [torntools(), elementBuilder({ type: "span", text: "Torn Buddy Settings" })],
+			children: [tornBuddy(), elementBuilder({ type: "span", text: "Torn Buddy Settings" })],
 			dataset: { icon: "" },
 			events: {
 				click: generateFrame,

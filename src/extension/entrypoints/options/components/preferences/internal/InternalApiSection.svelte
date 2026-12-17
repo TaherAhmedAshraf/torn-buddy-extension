@@ -6,7 +6,6 @@
 	import StorageNumber from "../StorageNumber.svelte";
 	import StorageSwitch from "../StorageSwitch.svelte";
 	import StorageText from "../StorageText.svelte";
-	import ApiKeyCard from "./ApiKeyCard.svelte";
 
 	const userSelections: { path: BooleanPreferenceStoragePath; label: string }[] = [
 		{ path: "settings.apiUsage.user.bars", label: "Bars" },
@@ -43,8 +42,6 @@
 </script>
 
 <div class="space-y-2">
-	<ApiKeyCard />
-
 	<PreferenceSectionCard title="API Usage" description="All API usage is checked every 30 seconds.">
 		<StorageText path="settings.apiUsage.comment" label="API call comment" />
 		<StorageNumber path="settings.apiUsage.delayEssential" label="Essential userdata interval" min={30} max={MAX_DELAY_ESSENTIAL} />

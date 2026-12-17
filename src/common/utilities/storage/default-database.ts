@@ -182,8 +182,10 @@ export const DEFAULT_STORAGE = {
 			},
 		},
 		themes: {
-			pages: new DefaultSetting<InternalPageTheme>("string", "default"),
-			containers: new DefaultSetting("string", "default"),
+			pages: new DefaultSetting<InternalPageTheme>("string", "dark"),
+			containers: new DefaultSetting("string", "alternative"),
+			/** Torn Buddy's accent colour, "#rrggbb": the popup, settings, boxes on Torn's pages and the toolbar icon. */
+			accent: new DefaultSetting<string>("string", "#16a34a"),
 		},
 		hideIcons: new DefaultSetting<string[]>("array", []),
 		hideCasinoGames: new DefaultSetting<string[]>("array", []),
@@ -335,6 +337,7 @@ export const DEFAULT_STORAGE = {
 				tabTitleTimer: new DefaultSetting("boolean", false),
 				travelProfits: new DefaultSetting("boolean", true),
 				tornBuddyRestock: new DefaultSetting("boolean", true),
+				tornBuddyShare: new DefaultSetting("boolean", true),
 				fillMax: new DefaultSetting("boolean", true),
 				peopleFilter: new DefaultSetting("boolean", true),
 				landingTime: new DefaultSetting("boolean", true),

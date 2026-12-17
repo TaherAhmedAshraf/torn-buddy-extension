@@ -17,6 +17,7 @@ import { saveFactionMapping } from "@common/utilities/information/faction-mappin
 import { logger } from "@common/utilities/logging/logger";
 import { loadDatabase, settings, storageListeners } from "@common/utilities/storage/database";
 import { getPage } from "@common/utilities/torn";
+import { normalizeAccent, readableOn, shade } from "@common/utilities/torn-buddy-theme";
 import { noop } from "@common/utilities/utilities";
 
 export function handleDeviceSizeClasses() {
@@ -35,20 +36,32 @@ function handlePopoutClass() {
 export async function handleTheme() {
 	await loadDatabase();
 
-	document.documentElement.style.setProperty("--tt-theme-color", settings.themes.containers !== "alternative" ? "#fff" : "#8cc4ff");
-	document.documentElement.style.setProperty(
-		"--tt-theme-background",
-		settings.themes.containers !== "alternative" ? "var(--tt-background-green)" : "var(--tt-background-alternative)",
-	);
+	applyPageTheme();
 	storageListeners.settings.push((oldSettings) => {
-		if (!oldSettings?.themes || !settings?.themes || oldSettings.themes.containers !== settings.themes.containers) {
-			document.documentElement.style.setProperty("--tt-theme-color", settings.themes.containers !== "alternative" ? "#fff" : "#8cc4ff");
-			document.documentElement.style.setProperty(
-				"--tt-theme-background",
-				settings.themes.containers !== "alternative" ? "var(--tt-background-green)" : "var(--tt-background-alternative)",
-			);
+		if (
+			!oldSettings?.themes ||
+			!settings?.themes ||
+			oldSettings.themes.containers !== settings.themes.containers ||
+			oldSettings.themes.accent !== settings.themes.accent
+		) {
+			applyPageTheme();
 		}
 	});
+}
+
+/** Colours the boxes added to Torn's pages in the user's Torn Buddy accent. */
+function applyPageTheme() {
+	const accent = normalizeAccent(settings.themes.accent);
+	const style = document.documentElement.style;
+	const alternative = settings.themes.containers === "alternative";
+
+	style.setProperty("--tb-accent", accent);
+	style.setProperty(
+		"--tt-background-green",
+		`repeating-linear-gradient(90deg, ${shade(accent, -0.18)}, ${shade(accent, -0.18)} 2px, ${accent} 0, ${accent} 4px)`,
+	);
+	style.setProperty("--tt-theme-color", alternative ? shade(accent, 0.45) : readableOn(accent));
+	style.setProperty("--tt-theme-background", alternative ? "var(--tt-background-alternative)" : "var(--tt-background-green)");
 }
 
 export function createOverlay() {

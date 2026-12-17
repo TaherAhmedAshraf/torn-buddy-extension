@@ -9,22 +9,30 @@ export interface PreferenceGroup {
 	sections?: readonly PreferenceSection[];
 }
 
-export type PreferenceGroupId = "internal" | "global" | "financial" | "qol" | "connections";
+export type PreferenceGroupId = "tornbuddy" | "internal" | "global" | "financial" | "qol" | "connections";
 
 export const PREFERENCE_GROUPS = [
 	{
-		id: "internal",
-		title: "Internal",
+		id: "tornbuddy",
+		title: "Torn Buddy",
 		sections: [
-			{ id: "internal", title: "Internal" },
+			{ id: "account", title: "Account" },
+			{ id: "appearance", title: "Appearance" },
+			{ id: "travel", title: "Travel & stock" },
+		],
+	},
+	{
+		id: "internal",
+		title: "Extension",
+		sections: [
 			{ id: "popup", title: "Popup" },
 			{ id: "notifications", title: "Notifications" },
-			{ id: "api", title: "API" },
+			{ id: "api", title: "Torn API usage" },
 		],
 	},
 	{
 		id: "global",
-		title: "Global",
+		title: "Everywhere",
 		sections: [
 			{ id: "global", title: "Global" },
 			{ id: "sidebar", title: "Sidebar" },
@@ -34,7 +42,7 @@ export const PREFERENCE_GROUPS = [
 	},
 	{
 		id: "financial",
-		title: "Financial",
+		title: "Money & items",
 		sections: [
 			{ id: "money", title: "Money" },
 			{ id: "markets", title: "Markets" },
@@ -43,7 +51,7 @@ export const PREFERENCE_GROUPS = [
 	},
 	{
 		id: "qol",
-		title: "QoL",
+		title: "Page tools",
 		sections: [
 			{ id: "information", title: "Information" },
 			{ id: "combat", title: "Combat" },
@@ -58,8 +66,8 @@ export const PREFERENCE_GROUPS = [
 	},
 	{
 		id: "connections",
-		title: "Connections",
+		title: "Other services",
 		sections: [{ id: "services", title: "Services" }],
 	},
 ] as const satisfies readonly PreferenceGroup[];
-export const DEFAULT_GROUP_ID: PreferenceGroupId = "internal";
+export const DEFAULT_GROUP_ID: PreferenceGroupId = "tornbuddy";

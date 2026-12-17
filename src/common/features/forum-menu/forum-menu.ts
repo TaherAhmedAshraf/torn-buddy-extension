@@ -5,7 +5,7 @@ import { findAllElements, findElement } from "@common/utilities/dom/find-element
 import { addXHRListener } from "@common/utilities/dom/injecting/listeners";
 import { requireElement } from "@common/utilities/dom/requires";
 import { applyPlural, convertToNumber } from "@common/utilities/formatting";
-import { torntools } from "@common/utilities/icons/torntools";
+import { tornBuddy } from "@common/utilities/icons/torn-buddy";
 import { localdata, settings } from "@common/utilities/storage/database";
 import { getUsername } from "@common/utilities/torn";
 import { toClipboard } from "@common/utilities/utilities";
@@ -179,7 +179,7 @@ async function showPosts() {
 				type: "li",
 				class: "tt-forums-button",
 				children: [
-					torntools(),
+					tornBuddy(),
 					elementBuilder({
 						type: "div",
 						class: "tt-forums-button-dropdown",

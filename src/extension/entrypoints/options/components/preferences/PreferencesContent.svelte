@@ -7,6 +7,7 @@
 	import GlobalGroup from "./global/GlobalGroup.svelte";
 	import InternalGroup from "./internal/InternalGroup.svelte";
 	import QolGroup from "./qol/QolGroup.svelte";
+	import TornBuddyGroup from "./tornbuddy/TornBuddyGroup.svelte";
 
 	interface PreferencesContentProps {
 		groupId: PreferenceGroupId;
@@ -17,7 +18,9 @@
 </script>
 
 {#if isStoresInitialized()}
-	{#if groupId === "internal"}
+	{#if groupId === "tornbuddy"}
+		<TornBuddyGroup {sectionId} />
+	{:else if groupId === "internal"}
 		<InternalGroup {sectionId} />
 	{:else if groupId === "global"}
 		<GlobalGroup {sectionId} />

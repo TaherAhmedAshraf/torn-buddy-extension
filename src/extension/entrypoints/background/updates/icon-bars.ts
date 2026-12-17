@@ -1,12 +1,13 @@
 import { hasAPIData } from "@common/utilities/connections/api";
 import { settings, userdata } from "@common/utilities/storage/database";
 import { getNextChainBonus } from "@common/utilities/torn";
+import { normalizeAccent, PLANE_PATH, readableOn } from "@common/utilities/torn-buddy-theme";
 
 let context: { canvas: OffscreenCanvas; canvasContext: OffscreenCanvasRenderingContext2D } | undefined;
 
 export async function showIconBars() {
 	if (!settings.apiUsage.user.bars || !hasAPIData() || !settings.pages.icon.global) {
-		await browser.action.setIcon({ path: browser.runtime.getURL("/images/icon_128.png") });
+		await showAccentIcon();
 		return;
 	}
 
@@ -92,5 +93,47 @@ export async function showIconBars() {
 		y += barHeight + padding;
 	});
 
+	drawnAccent = null;
 	await browser.action.setIcon({ imageData: canvasContext.getImageData(0, 0, canvas.width, canvas.height) });
+}
+
+let drawnAccent: string | null = null;
+
+/** The toolbar icon: Torn Buddy's airplane in the user's accent colour. */
+async function showAccentIcon() {
+	const accent = normalizeAccent(settings.themes.accent);
+	if (drawnAccent === accent) return;
+
+	const images: Record<number, ImageData> = {};
+	for (const size of [16, 32, 48, 128]) {
+		const canvas = new OffscreenCanvas(size, size);
+		const ctx = canvas.getContext("2d")!;
+		ctx.scale(size / 128, size / 128);
+
+		ctx.fillStyle = accent;
+		ctx.beginPath();
+		ctx.roundRect(4, 4, 120, 120, 30);
+		ctx.fill();
+
+		const foreground = readableOn(accent);
+		ctx.globalAlpha = 0.25;
+		ctx.strokeStyle = foreground;
+		ctx.lineWidth = 5;
+		ctx.beginPath();
+		ctx.arc(64, 64, 44, 0, Math.PI * 2);
+		ctx.stroke();
+		ctx.globalAlpha = 1;
+
+		ctx.translate(64, 64);
+		ctx.rotate(Math.PI / 4);
+		ctx.translate(-64, -64);
+		ctx.fillStyle = foreground;
+		// oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- canvas fill, not Array#fill
+		ctx.fill(new Path2D(PLANE_PATH));
+
+		images[size] = ctx.getImageData(0, 0, size, size);
+	}
+
+	await browser.action.setIcon({ imageData: images });
+	drawnAccent = accent;
 }

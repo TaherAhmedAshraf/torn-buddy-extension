@@ -42,7 +42,7 @@ function syncData(items: SyncItem[], country: string) {
 		items,
 	};
 
-	if (settings.external.tornbuddy && api.tornbuddy.key) {
+	if (settings.external.tornbuddy && settings.pages.travel.tornBuddyShare && api.tornbuddy.key) {
 		fetchData("tornbuddy", { section: "api/ext/report", method: "POST", body: { country, items } })
 			.then((response) => logger.info("Updated Torn Buddy abroad stock.", response))
 			.catch((error) => {
@@ -93,6 +93,7 @@ export default class TravelSyncFeature extends Feature {
 		return [
 			"settings.pages.travel.table",
 			"settings.external.tornbuddy",
+			"settings.pages.travel.tornBuddyShare",
 			"api.tornbuddy.key",
 			"settings.external.yata",
 			"settings.external.prometheus",

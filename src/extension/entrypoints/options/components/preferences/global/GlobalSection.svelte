@@ -39,15 +39,6 @@
 
 <div class="space-y-2">
 	<PreferenceSectionCard title="Global">
-		<StorageSelect
-			items={[
-				{ value: "default", label: "Default (green and black)" },
-				{ value: "alternative", label: "Alternative (black and green)" },
-			]}
-			path="settings.themes.containers"
-			label="Container Theme"
-		/>
-
 		<PreferenceSettingGroup title="Formatting">
 			<StorageText path="settings.csvDelimiter" label="CSV Delimiter" />
 			<StorageSelect

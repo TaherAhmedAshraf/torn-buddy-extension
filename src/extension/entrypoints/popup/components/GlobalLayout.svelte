@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { exposeDebugObjects } from "@common/utilities/pages-debug";
+	import { applyAccent } from "@svelte/accent";
+	import BrandMark from "@svelte/components/BrandMark.svelte";
 	import { Button } from "@svelte/components/ui/button/index";
 	import { Toaster } from "@svelte/components/ui/sonner";
 	import * as Tooltip from "@svelte/components/ui/tooltip";
@@ -25,6 +27,7 @@
 		popupWidth = Math.min(432, screen.availWidth);
 
 		const unsubscribeTheme = settingsStore.subscribe((settings) => {
+			applyAccent(settings?.themes?.accent);
 			const pageTheme = settings?.themes?.pages;
 			if (!pageTheme) return;
 
@@ -47,6 +50,14 @@
 				{$apiStore.torn.error}
 			</div>
 		{/if}
+
+		<div class="bg-primary text-primary-foreground flex items-center gap-2 px-3 py-2">
+			<BrandMark class="size-6" />
+			<span class="font-semibold tracking-tight">Torn Buddy</span>
+			{#if $apiStore?.tornbuddy?.name}
+				<span class="ml-auto text-xs opacity-80">{$apiStore.tornbuddy.name}</span>
+			{/if}
+		</div>
 
 		{#if showNavigation}
 			<div class="border-border border-b p-1">

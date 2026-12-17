@@ -2,6 +2,8 @@
 	import { FETCH_PLATFORMS } from "@common/utilities/connections/api-fetcher";
 	import { exposeDebugObjects } from "@common/utilities/pages-debug";
 	import { BACKGROUND_SERVICE } from "@extension/services/proxy-services";
+	import { applyAccent } from "@svelte/accent";
+	import BrandMark from "@svelte/components/BrandMark.svelte";
 	import { Separator } from "@svelte/components/ui/separator";
 	import { Toaster } from "@svelte/components/ui/sonner";
 	import * as Tooltip from "@svelte/components/ui/tooltip";
@@ -27,6 +29,7 @@
 		initializeDatabaseStore();
 
 		const unsubscribeTheme = settingsStore.subscribe((settings) => {
+			applyAccent(settings?.themes?.accent);
 			const pageTheme = settings?.themes?.pages;
 			if (!pageTheme) return;
 
@@ -46,7 +49,7 @@
 	<div class="flex min-h-screen flex-col">
 		<header class="flex items-center justify-center gap-5 px-5 py-2">
 			<a href={`${FETCH_PLATFORMS.tornbuddy}`} target="_blank" rel="noreferrer" class="flex items-center gap-2 font-semibold">
-				<img src="/icons/32.png" alt="" class="size-6" />
+				<BrandMark class="size-7" />
 				<span>Torn <span class="text-primary">Buddy</span></span>
 			</a>
 			<div class="h-6 w-px bg-gray-300 dark:bg-gray-600"></div>

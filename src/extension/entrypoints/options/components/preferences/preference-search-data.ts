@@ -15,7 +15,15 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 	 * Internal
 	 */
 	// Section: internal
-	{ path: "settings.themes.pages", label: "Page Theme", group: "internal", section: "internal", keywords: ["dark", "light", "os"] },
+	{ path: "settings.themes.pages", label: "Page Theme", group: "tornbuddy", section: "appearance", keywords: ["dark", "light", "os"] },
+	{ path: "settings.themes.accent", label: "Colour", group: "tornbuddy", section: "appearance", keywords: ["color", "accent", "theme", "icon"] },
+	{
+		path: "settings.pages.travel.tornBuddyShare",
+		label: "Share the shops I open with Torn Buddy",
+		group: "tornbuddy",
+		section: "travel",
+		keywords: ["stock", "abroad"],
+	},
 
 	// Section: popup
 	{ path: "settings.pages.popup.dashboard", label: "Popup: Dashboard", group: "internal", section: "popup" },
@@ -97,7 +105,7 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 	},
 	{ path: "settings.notifications.types.npcs", label: "Notification: NPCs", group: "internal", section: "notifications" },
 	{ path: "settings.notifications.types.npcPlannedEnabled", label: "Notification: Planned NPC attack", group: "internal", section: "notifications" },
-	{ path: "api.tornbuddy.key", label: "Torn Buddy API key", group: "internal", section: "api" },
+	{ path: "api.tornbuddy.key", label: "Torn Buddy API key", group: "tornbuddy", section: "account", keywords: ["connect", "account"] },
 	{ path: "settings.apiUsage.comment", label: "API comment", group: "internal", section: "api" },
 	{ path: "settings.apiUsage.delayEssential", label: "API Usage: essential userdata interval", group: "internal", section: "api" },
 	{ path: "settings.apiUsage.delayBasic", label: "API Usage: basic userdata interval", group: "internal", section: "api" },
@@ -108,7 +116,13 @@ export const PREFERENCE_SEARCH_DATA: readonly SearchablePreference[] = [
 	 * Global
 	 */
 	// Section: global
-	{ path: "settings.themes.containers", label: "Container Theme", group: "global", section: "global", keywords: ["dark", "light"] },
+	{
+		path: "settings.themes.containers",
+		label: "Boxes on Torn's pages: style",
+		group: "tornbuddy",
+		section: "appearance",
+		keywords: ["dark", "light", "container"],
+	},
 	{ path: "settings.csvDelimiter", label: "CSV Delimiter", group: "global", section: "global" },
 	{ path: "settings.formatting.date", label: "Date Format", group: "global", section: "global" },
 	{ path: "settings.formatting.time", label: "Time Format", group: "global", section: "global", keywords: ["12h", "24h"] },

@@ -42,10 +42,7 @@
 
 <Card size="sm" class="rounded-lg">
 	<CardHeader class="px-4">
-		<CardTitle class="flex items-center gap-2 text-base">
-			<img src="/icons/32.png" alt="" class="size-5" />
-			Torn <span class="text-primary -ml-1.5">Buddy</span>
-		</CardTitle>
+		<CardTitle class="flex items-center gap-2 text-base">Connect your account</CardTitle>
 	</CardHeader>
 	<CardContent class="space-y-3 px-4">
 		<p class="text-muted-foreground text-xs">Connect your Torn Buddy account. It is the only key you need: your Torn access comes from Torn Buddy.</p>

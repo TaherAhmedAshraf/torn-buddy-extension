@@ -87,7 +87,7 @@ describe("preferenceSearchFilter", () => {
 
 describe("preference search integration", () => {
 	it("finds theme preferences by keyword", () => {
-		expect(sortedLabels("dark")).toEqual(["Container Theme", "Page Theme"]);
+		expect(sortedLabels("dark")).toEqual(["Boxes on Torn's pages: style", "Page Theme"]);
 	});
 
 	it("does not search the storage path", () => {
